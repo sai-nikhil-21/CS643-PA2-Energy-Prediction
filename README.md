@@ -210,7 +210,7 @@ touch ~/CS643_PA2/shared/$(hostname).test
 
 On the master, run `ls -l ~/CS643_PA2/shared/*.test` to check that each worker can write to the shared directory. Remount it after restarting the instances if needed. The driver reads the CSV files from `data/`, and Spark distributes the records to the workers. NFS is used for saving the model.
 
-## 7. Parallel model training (50 points)
+## 7. Parallel model training
 
 The training script splits the datasets into 16 partitions and caches them. I used `StringIndexer` and `OneHotEncoder` for the categorical columns and `VectorAssembler` to combine the features without including the target column. All three models are fitted on the training data and compared using validation RMSE.
 
@@ -269,7 +269,7 @@ The task count covers the entire application, including preprocessing, training 
 
 Earlier run and NFS checks: [training and shared storage evidence](images/07_distributed_training_rmse_nfs_verification.png).
 
-## 8. Prediction on one EC2 instance without Docker (20 points)
+## 8. Prediction on one EC2 instance without Docker
 
 For prediction, I reused the master EC2 instance without using the other workers. The prediction script uses `local[2]`, takes a CSV file path as an argument and calculates RMSE using MLlib's `RegressionEvaluator`.
 
@@ -308,7 +308,7 @@ Replace `data/ValidationDataset.csv` with the actual path to `TestDataset.csv` f
 
 ![Successful single-instance prediction](images/08_single_instance_prediction_success.png)
 
-## 9. Docker prediction (20 points)
+## 9. Docker prediction
 
 I packaged the prediction script and saved model with Python 3.11, Java 17, PySpark 3.5.3, NumPy 1.26.4 and `procps`. The CSV file is passed to the container through a volume mount.
 
@@ -382,7 +382,7 @@ All RMSE values above are from the provided validation dataset. I did not have t
 
 During the project I had issues with Python compatibility, saving the model and Docker warnings. I fixed them by using Python 3.11, mounting an NFS shared directory and adding `procps` and the local hostname configuration. In the last training run, Spark also reported a Cholesky solver warning and completed training using the Quasi-Newton solver.
 
-## 11. AI tools used and experience (10 points)
+## 11. AI tools used and experience
 
 **Code generated using AI:** I used ChatGPT to help generate the training and prediction scripts, MLlib pipelines, RMSE calculation, Dockerfile, `.dockerignore`, setup commands and README. I also used Cursor while working with the project files and Git.
 
